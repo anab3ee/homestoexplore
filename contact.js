@@ -21,6 +21,7 @@
     btn.disabled = true; btn.textContent = "Sending…";
     fetch(HOOK, { method: "POST", mode: "no-cors", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: data.toString() })
       .then(function () {
+        if (typeof gtag === "function") gtag("event", "generate_lead", { form_name: "contact", community: data.get("community") || "", interest: data.get("interest") || "" });
         form.reset();
         form.querySelectorAll("label, .form-row, .form-note, button").forEach(function (el) { el.hidden = true; });
         status.innerHTML = "<strong>Thank you.</strong> We'll be in touch within one business day. If it's urgent, call <a href=\"tel:+12896705888\">289-670-5888</a>.";
